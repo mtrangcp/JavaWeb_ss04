@@ -13,11 +13,25 @@ public class OrderService {
         this.orderRepository = orderRepository;
     }
 
-    public String getAllOrders() {
-        return orderRepository.getAllOrders();
-    }
-
     public String getOrderById(Long id) {
         return orderRepository.getOrderById(id);
+    }
+
+    public String createOrder(String orderInfo) {
+        if (orderInfo == null || orderInfo.trim().isEmpty()) {
+            return "Khong the tao don hang vi thong tin trong";
+        }
+        return orderRepository.saveOrder(orderInfo);
+    }
+
+    public String cancelOrder(Long id) {
+        if (id <= 0) {
+            return "ID don hang khong hop le";
+        }
+        return orderRepository.deleteOrderById(id);
+    }
+
+    public String getAllOrders() {
+        return orderRepository.getAllOrders();
     }
 }
